@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:controller="controller.DashboardController" xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../styles/styles.css">
+  <top>
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-header">
+      <Label text="🌍 Welcome to Local Tourism Guide" styleClass="header" style="-fx-text-fill: #ffffff;"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Label fx:id="userLabel" style="-fx-text-fill: #ffffff; -fx-font-size: 12px;"/>
+      <Button text="🚪 Logout" onAction="#handleLogout" styleClass="button,danger,small"/>
+    </HBox>
+  </top>
+  <center>
+    <VBox spacing="15" style="-fx-padding:15;">
+      <VBox spacing="10" styleClass="search-bar">
+        <Label text="🔍 Find Destinations" styleClass="subtitle"/>
+        <HBox spacing="10">
+          <TextField fx:id="searchField" promptText="Search by name, location, or category..." HBox.hgrow="ALWAYS"/>
+          <Button text="Search" onAction="#handleSearch" styleClass="button,primary"/>
+        </HBox>
+      </VBox>
+      <Label text="Available Places" styleClass="header"/>
+      <TableView fx:id="placesTable" style="-fx-padding: 5;">
+        <columns>
+          <TableColumn text="ID" prefWidth="50"/>
+          <TableColumn text="Place Name" prefWidth="150"/>
+          <TableColumn text="Location" prefWidth="130"/>
+          <TableColumn text="Category" prefWidth="100"/>
+        </columns>
+      </TableView>
+      <Label fx:id="messageLabel" styleClass="success" wrapText="true"/>
+      <HBox spacing="10" styleClass="action-buttons">
+        <Button text="📍 Book Selected Place" onAction="#openBooking" styleClass="button,primary" HBox.hgrow="ALWAYS"/>
+        <Button text="🚌 Apply Transport Pass" onAction="#openTransportPass" styleClass="button,secondary" HBox.hgrow="ALWAYS"/>
+        <Button text="⚙️ Admin Panel" onAction="#openAdmin" styleClass="button,danger,small" HBox.hgrow="ALWAYS"/>
+      </HBox>
+    </VBox>
+  </center>
+</BorderPane>

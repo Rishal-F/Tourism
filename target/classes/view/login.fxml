@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController" stylesheets="@../styles/styles.css">
+  <center>
+    <VBox alignment="CENTER" spacing="0" styleClass="login-container">
+      <VBox alignment="CENTER" spacing="20" styleClass="login-box">
+        <Label text="🏖️ Local Tourism Guide" styleClass="title" alignment="CENTER"/>
+        <Label text="Explore Amazing Destinations" styleClass="info" alignment="CENTER"/>
+        <Separator/>
+        <VBox spacing="8">
+          <Label text="Email Address" styleClass="subtitle"/>
+          <TextField fx:id="emailField" promptText="Enter your email"/>
+        </VBox>
+        <VBox spacing="8">
+          <Label text="Password" styleClass="subtitle"/>
+          <PasswordField fx:id="passwordField" promptText="Enter your password"/>
+        </VBox>
+        <Label fx:id="messageLabel" styleClass="error" alignment="CENTER" wrapText="true"/>
+        <HBox spacing="10" alignment="CENTER" styleClass="action-buttons">
+          <Button text="🔓 Login" onAction="#handleLogin" styleClass="button,primary" HBox.hgrow="ALWAYS"/>
+          <Button text="📝 Register" onAction="#openRegister" styleClass="button,secondary" HBox.hgrow="ALWAYS"/>
+        </HBox>
+      </VBox>
+    </VBox>
+  </center>
+</BorderPane>

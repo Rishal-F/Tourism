@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:controller="controller.AdminController" xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../styles/styles.css">
+  <top>
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="dashboard-header">
+      <Label text="⚙️ Admin Panel - Manage Destinations" styleClass="header" style="-fx-text-fill: #ffffff;"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="← Back to Dashboard" onAction="#backToDashboard" styleClass="button,danger,small"/>
+    </HBox>
+  </top>
+  <center>
+    <VBox spacing="15" style="-fx-padding:15;">
+      <TitledPane text="➕ Add New Destination" expanded="true">
+        <VBox spacing="12" style="-fx-padding:15;">
+          <GridPane hgap="15" vgap="12">
+            <Label text="Destination Name" styleClass="subtitle" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="newNameField" promptText="e.g., Great Monument" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+            <Label text="Location" styleClass="subtitle" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="newLocationField" promptText="e.g., Downtown District" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+            <Label text="Category" styleClass="subtitle" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="newCategoryField" promptText="e.g., Landmark, Park, Museum" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+            <Label text="Description" styleClass="subtitle" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+            <TextArea fx:id="newDescField" promptText="Write an engaging description..." prefRowCount="4" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+          </GridPane>
+          <Button text="✓ Add Destination" onAction="#handleAddPlace" styleClass="button,success"/>
+        </VBox>
+      </TitledPane>
+      <Label fx:id="messageLabel" styleClass="success" wrapText="true" alignment="CENTER"/>
+      <Label text="📍 All Destinations" styleClass="header"/>
+      <TitledPane text="View & Manage Places" expanded="true">
+        <VBox spacing="10" style="-fx-padding: 10;">
+          <TableView fx:id="placesTable">
+            <columns>
+              <TableColumn text="ID" prefWidth="50"/>
+              <TableColumn text="Name" prefWidth="160"/>
+              <TableColumn text="Location" prefWidth="130"/>
+              <TableColumn text="Category" prefWidth="110"/>
+            </columns>
+          </TableView>
+          <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="🗑️ Delete Selected" onAction="#handleDeletePlace" styleClass="button,danger"/>
+          </HBox>
+        </VBox>
+      </TitledPane>
+    </VBox>
+  </center>
+</BorderPane>

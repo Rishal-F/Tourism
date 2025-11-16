@@ -1,0 +1,12 @@
+controller\AdminController.class
+model\Place.class
+model\TransportPass.class
+controller\RegisterController.class
+model\Booking.class
+controller\DashboardController.class
+application\AppLauncher.class
+controller\TransportPassController.class
+controller\LoginController.class
+controller\BookingController.class
+database\DBConnection.class
+model\User.class

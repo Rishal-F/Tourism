@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BookingController" stylesheets="@../styles/styles.css">
+  <center>
+    <ScrollPane fitToWidth="true">
+      <VBox alignment="TOP_CENTER" spacing="0" styleClass="login-container">
+        <VBox alignment="TOP_CENTER" spacing="20" styleClass="login-box" style="-fx-min-width: 500;">
+          <Label text="🎫 BOOKING MANAGEMENT" styleClass="title" alignment="CENTER"/>
+          <Label text="Create, Read, Update, and Delete your bookings" styleClass="info" alignment="CENTER"/>
+          <Separator/>
+          
+          <!-- CREATE SECTION -->
+          <TitledPane text="➕ CREATE NEW BOOKING" expanded="true" collapsible="true" styleClass="section">
+            <VBox spacing="12">
+              <VBox spacing="8">
+                <Label text="Place ID" styleClass="subtitle"/>
+                <TextField fx:id="placeIdField" promptText="Enter place ID (1-12)"/>
+              </VBox>
+              <VBox spacing="8">
+                <Label text="Visit Date" styleClass="subtitle"/>
+                <TextField fx:id="dateField" promptText="YYYY-MM-DD (e.g., 2025-12-25)"/>
+              </VBox>
+              <Button text="✓ CREATE BOOKING" onAction="#handleConfirm" styleClass="button,success" style="-fx-min-height: 35;"/>
+            </VBox>
+          </TitledPane>
+          
+          <!-- READ SECTION -->
+          <TitledPane text="🔍 SEARCH BOOKING" expanded="false" collapsible="true" styleClass="section">
+            <VBox spacing="12">
+              <VBox spacing="8">
+                <Label text="Booking ID" styleClass="subtitle"/>
+                <TextField fx:id="bookingIdField" promptText="Enter booking ID to search"/>
+              </VBox>
+              <Button text="🔎 GET BOOKING DETAILS" onAction="#handleGetBooking" styleClass="button,info" style="-fx-min-height: 35;"/>
+            </VBox>
+          </TitledPane>
+          
+          <!-- UPDATE SECTION -->
+          <TitledPane text="✏️ UPDATE BOOKING" expanded="false" collapsible="true" styleClass="section">
+            <VBox spacing="12">
+              <Label text="Note: Fill Booking ID first using Search, then modify Place ID and Date" styleClass="warning" wrapText="true"/>
+              <HBox spacing="10">
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                  <Label text="Booking ID" styleClass="subtitle"/>
+                  <TextField fx:id="updateBookingIdField" promptText="Type booking ID to update" editable="true" />
+                </VBox>
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                  <Label text="New Place ID" styleClass="subtitle"/>
+                  <TextField fx:id="updatePlaceIdField" promptText="Enter new place ID"/>
+                </VBox>
+              </HBox>
+              <VBox spacing="8">
+                <Label text="New Date" styleClass="subtitle"/>
+                <TextField fx:id="updateDateField" promptText="YYYY-MM-DD"/>
+              </VBox>
+              <Button text="📝 UPDATE BOOKING" onAction="#handleUpdateBooking" styleClass="button,warning" style="-fx-min-height: 35;"/>
+            </VBox>
+          </TitledPane>
+          
+          <!-- DELETE SECTION -->
+          <TitledPane text="🗑️ DELETE BOOKING" expanded="false" collapsible="true" styleClass="section">
+            <VBox spacing="12">
+              <Label text="⚠️ WARNING: This action cannot be undone!" styleClass="error" wrapText="true"/>
+              <VBox spacing="8">
+                <Label text="Booking ID to Delete" styleClass="subtitle"/>
+                <TextField fx:id="deleteBookingIdField" promptText="Enter booking ID to delete permanently"/>
+              </VBox>
+              <Button text="🗑️ DELETE BOOKING" onAction="#handleDeleteBooking" styleClass="button,error" style="-fx-min-height: 35;"/>
+            </VBox>
+          </TitledPane>
+          
+          <Label fx:id="messageLabel" styleClass="success" wrapText="true" alignment="CENTER" style="-fx-font-size: 14; -fx-padding: 10;"/>
+          <HBox spacing="10" alignment="CENTER" styleClass="action-buttons">
+            <Button text="← BACK TO DASHBOARD" onAction="#backToDashboard" styleClass="button,primary" HBox.hgrow="ALWAYS" style="-fx-min-height: 40;"/>
+          </HBox>
+        </VBox>
+      </VBox>
+    </ScrollPane>
+  </center>
+</BorderPane>

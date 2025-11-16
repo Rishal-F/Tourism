@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TransportPassController" stylesheets="@../styles/styles.css">
+  <center>
+    <VBox alignment="CENTER" spacing="0" styleClass="login-container">
+      <VBox alignment="TOP_CENTER" spacing="20" styleClass="login-box" style="-fx-min-width: 450;">
+        <Label text="🚌 Apply Transport Pass" styleClass="title" alignment="CENTER"/>
+        <Label text="Get access to local transportation services" styleClass="info" alignment="CENTER"/>
+        <Separator/>
+        <VBox spacing="12" styleClass="section">
+          <Label text="Pass Selection" styleClass="header"/>
+          <VBox spacing="8">
+            <Label text="Transport Type" styleClass="subtitle"/>
+            <ComboBox fx:id="typeCombo" style="-fx-min-width: 100%;">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Bus"/>
+                  <String fx:value="Train"/>
+                  <String fx:value="Both"/>
+                </FXCollections>
+              </items>
+            </ComboBox>
+          </VBox>
+          <VBox spacing="8">
+            <Label text="Pass Validity (Until Date)" styleClass="subtitle"/>
+            <TextField fx:id="validityField" promptText="YYYY-MM-DD (e.g., 2025-12-31)"/>
+          </VBox>
+        </VBox>
+        <Label fx:id="messageLabel" styleClass="success" wrapText="true" alignment="CENTER"/>
+        <HBox spacing="10" alignment="CENTER" styleClass="action-buttons">
+          <Button text="✓ Apply Pass" onAction="#handleApply" styleClass="button,success" HBox.hgrow="ALWAYS"/>
+          <Button text="← Back" onAction="#backToDashboard" styleClass="button,primary" HBox.hgrow="ALWAYS"/>
+        </HBox>
+      </VBox>
+    </VBox>
+  </center>
+</BorderPane>
